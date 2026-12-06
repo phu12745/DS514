@@ -14,7 +14,7 @@
 - AI Exposure (%), Remote Work Ratio (%), Median Salary, Experience Required (Years), Job Growth Rate (%), Industry, Education Level, Gender Diversity (%), Location มีความสัมพันธ์อย่างไรต่อค่า AI Automation Risk (%)
 
 **สมมติฐาน (Hypothesis)**
-AI Exposure (%), Remote Work Ratio (%), Median Salary, Experience Required (Years), Job Growth Rate (%), Industry, Education Level, Gender Diversity (%), Location เป็นปัจจัยที่ส่งผลต่อค่า AI Automation Risk (%)
+- AI Exposure (%), Remote Work Ratio (%), Median Salary, Experience Required (Years), Job Growth Rate (%), Industry, Education Level, Gender Diversity (%), Location เป็นปัจจัยที่ส่งผลต่อค่า AI Automation Risk (%)
 
 ## 4. แหล่งที่มาของข้อมูล (Data Source)
 **Dataset 1**
@@ -50,8 +50,8 @@ Categorical Variable
 ## 6. การวิเคราะห์ข้อมูลเชิงสำรวจ (Exploratory Data Analysis: EDA)
 - ตรวจสอบการกระจายของข้อมูลแต่ละตัวแปร
 - วิเคราะห์ความสัมพันธ์ระหว่างตัวแปรด้วย Correlation Heatmap
-- เปรียบเทียบ Boxplot ของ Automation Risk (%) แต่ละ Industry
-- เปรียบเทียบ Boxplot ของ Automation Risk (%) แต่ละ Location
+- เปรียบเทียบ Boxplot ของ AI Automation Risk (%) แยกตามแต่ละ Industry
+- เปรียบเทียบ Boxplot ของ AI Automation Risk (%) แยกตามแต่ละ Location
 
 ## 7. การพัฒนาโมเดล (Model Development)
 ### 7.1 การเตรียมข้อมูล
@@ -70,17 +70,22 @@ Categorical Variable
 
 ### 7.3 การประเมินประสิทธิภาพของโมเดล
 ตัวชี้วัดที่ใช้:
-- MAE       
-- RMSE   
-- R²    
+- RMSE          
+- R²
+- MAE    
 
 ## 8. ผลการทดลอง (Results)
-| Model | MAE | RMSE | R² |
+| Model | RMSE | R² | MAE |
 |:---|---:|---:|---:|---:|
-| Linear Regression | ค่า MAE | ค่า RMSE | ค่า R² |
-| Decision Tree | ค่า MAE | ค่า RMSE | ค่า R² |
+| Linear Regression | 28.95 | -0.0027 | 25.17 |
+| Decision Tree | 28.96  | -0.0036 | 25.14 |
 
 **สรุปผล:**
-
+ผลการเปรียบเทียบพบว่าค่า RMSE และ R² ของ Linear Regression ดีกว่า Decision Tree เล็กน้อย แต่โดยรวมทั้ง Linear Regression และ Decision Tree มีประสิทธิภาพการทำนายใกล้เคียงกันมาก โดยทั้งสองโมเดลมีค่า R² ติดลบ ซึ่งแสดงว่าประสิทธิภาพการทำนายยังไม่ดีไปกว่าการใช้ค่าเฉลี่ยของข้อมูลเป็นค่าทำนาย และจากค่า RMSE และ MAE ที่ค่อนข้างสูงแสดงให้เห็นว่ายังมีความคลาดเคลื่อนมาก
 
 ## 9. บทสรุป (Conclusion)
+Features มีความสัมพันธ์เชิงเส้นกับ Target ในระดับที่ต่ำมาก และแบบจำลองยังไม่สามารถทำนายค่า AI Automation Risk ได้อย่างน่าเชื่อถือ จึงยังไม่เหมาะสมสำหรับใช้ตัดสินใจทดแทนแรงงานในบางตำแหน่ง
+
+## 10. ข้อเสนอแนะ (Recommendations)
+- ควรเพิ่มตัวแปรบ่งชี้มิติอื่นที่เกี่ยวข้องกับธรรมชาติของเนื้องานโดยตรงเพื่อเพิ่มระดับความน่าเชื่อถือขึ้น เช่น
+  สัดส่วนลักษณะงานที่เป็นงาน Routine, ระดับทักษะเชิงลึกเฉพาะทางที่ไม่สามารถแทนที่ได้ง่าย
