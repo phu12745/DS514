@@ -43,7 +43,7 @@ Numerical Variables
 - Education Level
 - Gender Diversity (%)
 
-Categorical Variable
+Categorical Variables
 - Industry
 - Location
 
